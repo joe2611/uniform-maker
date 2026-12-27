@@ -1,0 +1,31 @@
+name: uniform_maker_app
+description: "Aplicativo web para personalização de camisetas"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.4.0
+  flutter_colorpicker: ^1.0.3
+  google_fonts: ^6.1.0
+  image_picker: ^1.0.7
+  uuid: ^4.3.3
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
