@@ -366,23 +366,26 @@ class _DesignerScreenState extends ConsumerState<DesignerScreen> {
   Widget _buildNarrowLayout(BuildContext context, DesignState design) {
     return Column(
       children: [
-        Expanded(flex: 3, child: _buildCanvasArea(context, design)),
-        Container(
-          constraints: const BoxConstraints(maxHeight: 360),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade50,
-            border: Border(top: BorderSide(color: Colors.grey.shade200)),
+        Expanded(flex: 7, child: _buildCanvasArea(context, design)),
+        Expanded(
+          flex: 4,
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.grey.shade50,
+              border: Border(top: BorderSide(color: Colors.grey.shade200)),
+            ),
+            child: _buildControlsPanel(context, design),
           ),
-          child: _buildControlsPanel(context, design),
         ),
       ],
     );
   }
 
   Widget _buildCanvasArea(BuildContext context, DesignState design) {
+    final isNarrow = MediaQuery.of(context).size.width < 980;
     return Container(
       color: const Color(0xFFF3F3F6),
-      padding: const EdgeInsets.all(20),
+      padding: EdgeInsets.all(isNarrow ? 12 : 20),
       child: Column(
         children: [
           Expanded(
