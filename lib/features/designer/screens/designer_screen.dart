@@ -1019,8 +1019,6 @@ class TShirtPainter extends CustomPainter {
 
     final path = bodyPath();
 
-    // shadow
-    canvas.drawShadow(path, Colors.black.withValues(alpha: 0.18), 8, false);
     canvas.drawPath(path, fill);
     canvas.drawPath(path, stroke);
 
